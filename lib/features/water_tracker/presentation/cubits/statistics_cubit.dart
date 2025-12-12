@@ -4,7 +4,7 @@ import 'package:prac9/features/water_tracker/domain/repositories/water_repositor
 import 'package:prac9/features/settings/domain/repositories/settings_repository.dart';
 import 'package:prac9/features/water_tracker/data/models/water_intake.dart';
 
-// Состояния
+
 abstract class StatisticsState {}
 
 class StatisticsInitial extends StatisticsState {}
@@ -39,7 +39,7 @@ class StatisticsCubit extends Cubit<StatisticsState> {
   void _loadData() {
     final intakes = _waterRepository.intakes;
     final totalIntake = _waterRepository.totalIntake;
-    final dailyGoal = _settingsRepository.dailyGoal; // Актуальная цель из настроек
+    final dailyGoal = _settingsRepository.dailyGoal;
     final progress = _waterRepository.getProgress(dailyGoal);
     final drinkStats = _calculateDrinkStats(intakes);
 

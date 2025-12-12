@@ -24,7 +24,7 @@ class HistoryCubit extends Cubit<HistoryState> {
   }
 
   void _loadData() {
-    // Сортируем по времени (новые сверху)
+
     final sortedIntakes = List<WaterIntake>.from(_repository.intakes)
       ..sort((a, b) => b.time.compareTo(a.time));
 

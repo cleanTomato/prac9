@@ -3,17 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:prac9/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:prac9/features/water_tracker/presentation/cubits/water_tracker_cubit.dart';
-import 'package:prac9/features/water_tracker/presentation/widgets/intake_list_view.dart';
 import 'package:prac9/features/water_tracker/presentation/widgets/smart_water_button.dart';
 import 'package:prac9/features/water_tracker/presentation/widgets/water_level_indicator.dart';
 import 'package:prac9/features/water_tracker/presentation/widgets/progress_circle.dart';
 
 class WaterTrackerScreen extends StatelessWidget {
   const WaterTrackerScreen({super.key});
-
-
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +23,14 @@ class WaterTrackerScreen extends StatelessWidget {
               title: const Text('Водный баланс'),
               actions: [
                 IconButton(
-                  icon: const Icon(Icons.photo_library),
-                  onPressed: () => context.push('/gallery'),
-                  tooltip: 'Галерея напитков',
+                  icon: const Icon(Icons.person),
+                  onPressed: () => context.push('/profile'),
+                  tooltip: 'Профиль',
+                ),
+                IconButton(
+                  icon: const Icon(Icons.notifications),
+                  onPressed: () => context.push('/reminders'),
+                  tooltip: 'Напоминания',
                 ),
                 IconButton(
                   icon: const Icon(Icons.bar_chart),
@@ -46,11 +46,6 @@ class WaterTrackerScreen extends StatelessWidget {
                   icon: const Icon(Icons.settings),
                   onPressed: () => context.push('/settings'),
                   tooltip: 'Настройки',
-                ),
-                IconButton(
-                  icon: Icon(settingsCubit.isDarkMode ? Icons.light_mode : Icons.dark_mode),
-                  onPressed: () => settingsCubit.toggleDarkMode(),
-                  tooltip: 'Переключить тему',
                 ),
               ],
             ),
@@ -69,19 +64,45 @@ class WaterTrackerScreen extends StatelessWidget {
                       WaterLevelIndicator(progress: state.progress),
                     ],
                   ),
-                  const SizedBox(height: 20),
+
+                  const SizedBox(height: 32),
+
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        children: [
+                          const Text(
+                            'Сегодня',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              _buildStatItem('Выпито', '${state.totalIntake} мл'),
+                              _buildStatItem('До цели', '${state.dailyGoal - state.totalIntake} мл'),
+                              _buildStatItem('Прогресс', '${(state.progress * 100).toStringAsFixed(0)}%'),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
                   SmartWaterButton(
                     currentVolume: state.totalIntake,
                     dailyGoal: state.dailyGoal,
                     onPressed: () => context.push('/add'),
                   ),
-                  const SizedBox(height: 20),
-                  Expanded(
-                    child: IntakeListView(
-                      intakes: state.intakes,
-                      onDelete: waterCubit.deleteIntake,
-                    ),
-                  ),
+
+                  const SizedBox(height: 32),
+
                 ],
               ),
             ),
@@ -94,4 +115,27 @@ class WaterTrackerScreen extends StatelessWidget {
       },
     );
   }
+
+  Widget _buildStatItem(String label, String value) {
+    return Column(
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            color: Colors.grey[600],
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
+    );
+  }
+
 }
