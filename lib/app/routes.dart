@@ -1,16 +1,16 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:prac9/features/auth/presentation/screens/auth_screen.dart';
-import 'package:prac9/features/profile/presentation/screens/profile_screen.dart';
-import 'package:prac9/features/settings/presentation/cubit/settings_cubit.dart';
-import 'package:prac9/features/water_tracker/presentation/screens/water_tracker_screen.dart';
-import 'package:prac9/features/water_tracker/presentation/screens/add_intake_screen.dart';
-import 'package:prac9/features/statistics/presentation/screens/statistics_screen.dart';
-import 'package:prac9/features/history/presentation/screens/history_screen.dart';
-import 'package:prac9/features/reminders/presentation/screens/reminders_screen.dart';
-import 'package:prac9/features/settings/presentation/screens/settings_screen.dart';
-import 'package:prac9/features/water_tracker/presentation/cubits/water_tracker_cubit.dart';
-import 'package:prac9/features/water_tracker/presentation/cubits/add_intake_cubit.dart';
+import 'package:prac9/presentation/features/auth/screens/auth_screen.dart';
+import 'package:prac9/presentation/features/profile/screens/profile_screen.dart';
+import 'package:prac9/presentation/features/settings/cubit/settings_cubit.dart';
+import 'package:prac9/presentation/features/water_tracker/screens/water_tracker_screen.dart';
+import 'package:prac9/presentation/features/water_tracker/screens/add_intake_screen.dart';
+import 'package:prac9/presentation/features/statistics/screens/statistics_screen.dart';
+import 'package:prac9/presentation/features/history/screens/history_screen.dart';
+import 'package:prac9/presentation/features/reminders/screens/reminders_screen.dart';
+import 'package:prac9/presentation/features/settings/screens/settings_screen.dart';
+import 'package:prac9/presentation/features/water_tracker/cubit/water_tracker_cubit.dart';
+import 'package:prac9/presentation/features/water_tracker/cubit/add_intake_cubit.dart';
 
 class AppRoutes {
   static final GoRouter router = GoRouter(
