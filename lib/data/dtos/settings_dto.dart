@@ -8,6 +8,7 @@ class SettingsDto {
     required this.isDarkMode,
   });
 
+
   /// Создать DTO из JSON
   factory SettingsDto.fromJson(Map<String, dynamic> json) {
     return SettingsDto(
