@@ -1,5 +1,5 @@
 import 'package:prac9/core/models/user.dart';
-import 'package:prac9/data/datasources/auth_local_datasource.dart';
+import 'package:prac9/data/datasources/interfaces.dart';
 import 'package:prac9/data/mappers/user_mapper.dart';
 import 'package:prac9/domain/repositories/auth_repository.dart';
 

@@ -1,6 +1,6 @@
 import 'package:prac9/core/constants/drink_types.dart';
 import 'package:prac9/core/models/water_intake.dart';
-import 'package:prac9/data/datasources/water_local_datasource.dart';
+import 'package:prac9/data/datasources/interfaces.dart';
 import 'package:prac9/data/mappers/water_intake_mapper.dart';
 import 'package:prac9/domain/repositories/water_repository.dart';
 

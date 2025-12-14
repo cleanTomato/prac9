@@ -1,5 +1,5 @@
 import 'package:prac9/core/models/reminder.dart';
-import 'package:prac9/data/datasources/reminders_local_datasource.dart';
+import 'package:prac9/data/datasources/interfaces.dart';
 import 'package:prac9/data/mappers/reminder_mapper.dart';
 import 'package:prac9/domain/repositories/reminders_repository.dart';
 

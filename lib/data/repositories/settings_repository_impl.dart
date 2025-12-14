@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:prac9/core/models/settings.dart';
-import 'package:prac9/data/datasources/settings_local_datasource.dart';
+import 'package:prac9/data/datasources/interfaces.dart';
 import 'package:prac9/data/mappers/settings_mapper.dart';
 import 'package:prac9/domain/repositories/settings_repository.dart';
 

@@ -1,11 +1,16 @@
 import 'package:get_it/get_it.dart';
 import 'package:prac9/core/services/ui_logic_service.dart';
 
-// Data Sources
-import 'package:prac9/data/datasources/water_local_datasource.dart';
-import 'package:prac9/data/datasources/settings_local_datasource.dart';
-import 'package:prac9/data/datasources/reminders_local_datasource.dart';
-import 'package:prac9/data/datasources/auth_local_datasource.dart';
+// Database
+import 'package:prac9/data/database/app_database.dart';
+
+// Data Sources interfaces
+import 'package:prac9/data/datasources/interfaces.dart';
+// Конкретные реализации
+import 'package:prac9/data/datasources/water_local_datasource_drift.dart';
+import 'package:prac9/data/datasources/settings_local_datasource_shared_pref.dart';
+import 'package:prac9/data/datasources/reminders_local_datasource_drift.dart';
+import 'package:prac9/data/datasources/auth_local_datasource_secure_storage.dart';
 
 // Repositories
 import 'package:prac9/domain/repositories/water_repository.dart';
@@ -43,93 +48,96 @@ void setupServiceLocator() {
   // Services
   serviceLocator.registerLazySingleton<UILogicService>(() => UILogicService());
 
-  // Data Sources
+  // Database
+  serviceLocator.registerLazySingleton<AppDatabase>(() => AppDatabase());
+
+  // Data Sources - теперь все используют интерфейсы из одного файла
   serviceLocator.registerLazySingleton<WaterLocalDataSource>(
-    () => WaterLocalDataSourceImpl(),
+        () => WaterLocalDataSourceDrift(serviceLocator<AppDatabase>()),
   );
+
   serviceLocator.registerLazySingleton<SettingsLocalDataSource>(
-    () => SettingsLocalDataSourceImpl(),
+        () => SettingsLocalDataSourceSharedPref(),
   );
+
   serviceLocator.registerLazySingleton<RemindersLocalDataSource>(
-    () => RemindersLocalDataSourceImpl(),
+        () => RemindersLocalDataSourceDrift(serviceLocator<AppDatabase>()),
   );
+
   serviceLocator.registerLazySingleton<AuthLocalDataSource>(
-    () => AuthLocalDataSourceImpl(),
+        () => AuthLocalDataSourceSecureStorage(),
   );
 
   // Repositories
   serviceLocator.registerLazySingleton<WaterRepository>(
-    () => WaterRepositoryImpl(serviceLocator<WaterLocalDataSource>()),
-  );
-  serviceLocator.registerLazySingleton<SettingsRepository>(
-    () => SettingsRepositoryImpl(serviceLocator<SettingsLocalDataSource>()),
-  );
-  serviceLocator.registerLazySingleton<RemindersRepository>(
-    () => RemindersRepositoryImpl(serviceLocator<RemindersLocalDataSource>()),
-  );
-  serviceLocator.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(serviceLocator<AuthLocalDataSource>()),
+        () => WaterRepositoryImpl(serviceLocator<WaterLocalDataSource>()),
   );
 
-  // Use Cases - Water Tracker
+  serviceLocator.registerLazySingleton<SettingsRepository>(
+        () => SettingsRepositoryImpl(serviceLocator<SettingsLocalDataSource>()),
+  );
+
+  serviceLocator.registerLazySingleton<RemindersRepository>(
+        () => RemindersRepositoryImpl(serviceLocator<RemindersLocalDataSource>()),
+  );
+
+  serviceLocator.registerLazySingleton<AuthRepository>(
+        () => AuthRepositoryImpl(serviceLocator<AuthLocalDataSource>()),
+  );
+
+  // Use Cases (остаются без изменений)
   serviceLocator.registerLazySingleton<AddWaterIntake>(
-    () => AddWaterIntake(serviceLocator<WaterRepository>()),
+        () => AddWaterIntake(serviceLocator<WaterRepository>()),
   );
   serviceLocator.registerLazySingleton<DeleteWaterIntake>(
-    () => DeleteWaterIntake(serviceLocator<WaterRepository>()),
+        () => DeleteWaterIntake(serviceLocator<WaterRepository>()),
   );
   serviceLocator.registerLazySingleton<GetWaterIntakes>(
-    () => GetWaterIntakes(serviceLocator<WaterRepository>()),
+        () => GetWaterIntakes(serviceLocator<WaterRepository>()),
   );
   serviceLocator.registerLazySingleton<GetTotalIntake>(
-    () => GetTotalIntake(serviceLocator<WaterRepository>()),
+        () => GetTotalIntake(serviceLocator<WaterRepository>()),
   );
   serviceLocator.registerLazySingleton<GetWaterProgress>(
-    () => GetWaterProgress(serviceLocator<WaterRepository>()),
+        () => GetWaterProgress(serviceLocator<WaterRepository>()),
   );
-
-  // Use Cases - Settings
   serviceLocator.registerLazySingleton<GetSettings>(
-    () => GetSettings(serviceLocator<SettingsRepository>()),
+        () => GetSettings(serviceLocator<SettingsRepository>()),
   );
   serviceLocator.registerLazySingleton<UpdateDailyGoal>(
-    () => UpdateDailyGoal(serviceLocator<SettingsRepository>()),
+        () => UpdateDailyGoal(serviceLocator<SettingsRepository>()),
   );
   serviceLocator.registerLazySingleton<ToggleDarkMode>(
-    () => ToggleDarkMode(serviceLocator<SettingsRepository>()),
+        () => ToggleDarkMode(serviceLocator<SettingsRepository>()),
   );
   serviceLocator.registerLazySingleton<ResetSettings>(
-    () => ResetSettings(serviceLocator<SettingsRepository>()),
+        () => ResetSettings(serviceLocator<SettingsRepository>()),
   );
-
-  // Use Cases - Reminders
   serviceLocator.registerLazySingleton<GetReminders>(
-    () => GetReminders(serviceLocator<RemindersRepository>()),
+        () => GetReminders(serviceLocator<RemindersRepository>()),
   );
   serviceLocator.registerLazySingleton<AddReminder>(
-    () => AddReminder(serviceLocator<RemindersRepository>()),
+        () => AddReminder(serviceLocator<RemindersRepository>()),
   );
   serviceLocator.registerLazySingleton<UpdateReminder>(
-    () => UpdateReminder(serviceLocator<RemindersRepository>()),
+        () => UpdateReminder(serviceLocator<RemindersRepository>()),
   );
   serviceLocator.registerLazySingleton<DeleteReminder>(
-    () => DeleteReminder(serviceLocator<RemindersRepository>()),
+        () => DeleteReminder(serviceLocator<RemindersRepository>()),
   );
   serviceLocator.registerLazySingleton<ToggleReminder>(
-    () => ToggleReminder(serviceLocator<RemindersRepository>()),
+        () => ToggleReminder(serviceLocator<RemindersRepository>()),
   );
-
-  // Use Cases - Auth
   serviceLocator.registerLazySingleton<Login>(
-    () => Login(serviceLocator<AuthRepository>()),
+        () => Login(serviceLocator<AuthRepository>()),
   );
   serviceLocator.registerLazySingleton<Register>(
-    () => Register(serviceLocator<AuthRepository>()),
+        () => Register(serviceLocator<AuthRepository>()),
   );
   serviceLocator.registerLazySingleton<Logout>(
-    () => Logout(serviceLocator<AuthRepository>()),
+        () => Logout(serviceLocator<AuthRepository>()),
   );
   serviceLocator.registerLazySingleton<GetCurrentUser>(
-    () => GetCurrentUser(serviceLocator<AuthRepository>()),
+        () => GetCurrentUser(serviceLocator<AuthRepository>()),
   );
 }
